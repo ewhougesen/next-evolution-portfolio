@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MONO — Essential Clothing</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #fff;
+            color: #000;
+            line-height: 1.5;
+        }
+
+        /* Announcement bar */
+        .announcement {
+            background: #000;
+            color: #fff;
+            text-align: center;
+            padding: 0.8rem;
+            font-size: 0.75rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 3rem;
+            position: sticky;
+            top: 0;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 0.2em;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            color: #000;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: #000;
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero - full screen video style */
+        .hero {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(255,255,255,0.3);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 6rem;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: #000;
+            color: #fff;
+            padding: 1rem 3rem;
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Marquee */
+        .marquee {
+            background: #000;
+            color: #fff;
+            padding: 1.5rem 0;
+            overflow: hidden;
+        }
+
+        .marquee-content {
+            display: flex;
+            animation: scroll 20s linear infinite;
+        }
+
+        .marquee-content span {
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            padding: 0 3rem;
+            white-space: nowrap;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Products grid */
+        .products {
+            padding: 5rem 3rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 1rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .product {
+            group: 1;
+        }
+
+        .product-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            background: #f5f5f5;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #000;
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            font-size: 0.65rem;
+            letter-spacing: 0.1em;
+        }
+
+        .product-name {
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+
+        .product-price {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Lookbook section */
+        .lookbook {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .lookbook-item {
+            aspect-ratio: 3/4;
+            background: #f5f5f5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lookbook-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .lookbook-text {
+            position: absolute;
+            bottom: 2rem;
+            left: 2rem;
+            background: #fff;
+            padding: 1.5rem 2rem;
+        }
+
+        .lookbook-text h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .lookbook-text a {
+            font-size: 0.8rem;
+            text-decoration: none;
+            color: #000;
+            letter-spacing: 0.1em;
+        }
+
+        /* Values */
+        .values {
+            padding: 5rem 3rem;
+            background: #f5f5f5;
+            text-align: center;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .value-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-item p {
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            padding: 4rem 3rem;
+            text-align: center;
+        }
+
+        .newsletter h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .newsletter p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .newsletter-form {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .newsletter-form input {
+            padding: 1rem 2rem;
+            border: 1px solid #e5e5e5;
+            font-family: inherit;
+            font-size: 0.9rem;
+            width: 350px;
+        }
+
+        .newsletter-form button {
+            background: #000;
+            color: #fff;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-family: inherit;
+            font-size: 0.8rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #fff;
+            padding: 3rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-column h4 {
+            font-size: 0.75rem;
+            letter-spacing: 0.15em;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #999;
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 2rem;
+            border-top: 1px solid #333;
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            padding: 1rem;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.75rem;
+        }
+
+        /* Page transition animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pageOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+
+        body.page-loading {
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        body.page-exit {
+            animation: pageOut 0.4s ease forwards;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+            .lookbook { grid-template-columns: 1fr; }
+            .values-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Portfolio (Example Website)</a>
+
+    <div class="announcement">FREE SHIPPING ON ORDERS OVER 500 DKK</div>
+
+    <header>
+        <div class="logo">MONO</div>
+        <nav>
+            <a href="#shop">Shop</a>
+            <a href="#lookbook">Lookbook</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>LESS IS MORE</h1>
+            <p>Essential clothing for everyday life</p>
+            <a href="#shop" class="hero-btn">Shop Now</a>
+        </div>
+    </div>
+
+    <div class="marquee">
+        <div class="marquee-content">
+            <span>NEW ARRIVALS</span>
+            <span>FREE SHIPPING</span>
+            <span>SUSTAINABLE</span>
+            <span>MINIMAL DESIGN</span>
+            <span>NEW ARRIVALS</span>
+            <span>FREE SHIPPING</span>
+            <span>SUSTAINABLE</span>
+            <span>MINIMAL DESIGN</span>
+        </div>
+    </div>
+
+    <div class="products" id="shop">
+        <div class="section-header">
+            <h2>New Arrivals</h2>
+            <a href="#" style="font-size: 0.8rem; text-decoration: none;">View All</a>
+        </div>
+        <div class="product-grid">
+            <div class="product">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400" alt="Essential Tee">
+                    <span class="product-badge">NEW</span>
+                </div>
+                <p class="product-name">Essential Tee</p>
+                <p class="product-price">299 DKK</p>
+            </div>
+            <div class="product">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400" alt="Essential Hoodie">
+                    <span class="product-badge">BESTSELLER</span>
+                </div>
+                <p class="product-name">Essential Hoodie</p>
+                <p class="product-price">599 DKK</p>
+            </div>
+            <div class="product">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400" alt="Crew Sweatshirt">
+                </div>
+                <p class="product-name">Crew Sweatshirt</p>
+                <p class="product-price">449 DKK</p>
+            </div>
+            <div class="product">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=400" alt="Straight Pants">
+                </div>
+                <p class="product-name">Straight Pants</p>
+                <p class="product-price">699 DKK</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="lookbook" id="lookbook">
+        <div class="lookbook-item">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800" alt="Lookbook 1">
+            <div class="lookbook-text">
+                <h3>Winter Essentials</h3>
+                <a href="#">Shop Collection</a>
+            </div>
+        </div>
+        <div class="lookbook-item">
+            <img src="https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?w=800" alt="Lookbook 2">
+            <div class="lookbook-text">
+                <h3>Monochrome</h3>
+                <a href="#">Shop Collection</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="values" id="about">
+        <h2 style="font-size: 1rem; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 3rem;">Our Values</h2>
+        <div class="values-grid">
+            <div class="value-item">
+                <h3>Quality</h3>
+                <p>Premium materials that last. We never compromise on quality.</p>
+            </div>
+            <div class="value-item">
+                <h3>Sustainability</h3>
+                <p>Organic and recycled materials. Ethical production always.</p>
+            </div>
+            <div class="value-item">
+                <h3>Timelessness</h3>
+                <p>Designs that never go out of style. Less waste, more style.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="newsletter">
+        <h3>Join the Mono Community</h3>
+        <p>Subscribe for exclusive access to new releases</p>
+        <form class="newsletter-form">
+            <input type="email" placeholder="Enter your email">
+            <button type="submit">Subscribe</button>
+        </form>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>SHOP</h4>
+                <a href="#">All Products</a>
+                <a href="#">New Arrivals</a>
+                <a href="#">Best Sellers</a>
+            </div>
+            <div class="footer-column">
+                <h4>HELP</h4>
+                <a href="#">Shipping</a>
+                <a href="#">Returns</a>
+                <a href="#">Size Guide</a>
+            </div>
+            <div class="footer-column">
+                <h4>ABOUT</h4>
+                <a href="#">Our Story</a>
+                <a href="#">Sustainability</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-column">
+                <h4>SOCIAL</h4>
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">TikTok</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Mono Apparel</p>
+            <p>Copenhagen, Denmark</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Page transition animations for links
+        document.querySelectorAll('a[href="../index.html"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.body.classList.add('page-exit');
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 400);
+            });
+        });
+
+        // Add page load animation
+        document.body.classList.add('page-loading');
+    </script>
+</body>
+</html>

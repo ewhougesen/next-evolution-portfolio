@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bean & Brew — Artisan Coffee Roasters</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+        body { font-family: 'Inter', sans-serif; background: #fff; color: #2c2c2c; line-height: 1.6; overflow-x: hidden; }
+
+        /* Header */
+        header {
+            background: #fff;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+        }
+        .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 600; color: #6b4423; letter-spacing: 0.05em; }
+        .logo span { color: #a67c52; }
+        nav { display: flex; gap: 2.5rem; }
+        nav a { color: #2c2c2c; text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.05em; transition: color 0.3s; position: relative; }
+        nav a::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px; background: #8b6914; transition: width 0.3s; }
+        nav a:hover::after { width: 100%; }
+        .header-cta { background: #8b6914; color: #fff; padding: 0.8rem 1.8rem; text-decoration: none; border-radius: 30px; font-weight: 500; font-size: 0.85rem; transition: all 0.3s; }
+        .header-cta:hover { background: #6b4423; transform: translateY(-2px); }
+
+        /* Hero */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: #fff;
+            padding: 2rem;
+        }
+        .hero-tag { font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase; color: #f5f0e8; margin-bottom: 1rem; font-weight: 500; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 5rem; line-height: 1.1; margin-bottom: 2rem; }
+        .hero h1 em { font-style: italic; color: #d4a574; }
+        .hero-text { font-size: 1.1rem; color: #f5f0e8; max-width: 500px; margin: 0 auto 2rem; }
+        .hero-btn { display: inline-block; background: transparent; color: #fff; padding: 1rem 2.5rem; text-decoration: none; border: 2px solid #fff; border-radius: 50px; font-weight: 500; transition: all 0.3s; }
+        .hero-btn:hover { background: #fff; color: #2c2c2c; transform: translateY(-2px); }
+
+        /* Story section */
+        .story { padding: 6rem 3rem; background: linear-gradient(135deg, #faf8f5 0%, #fff 50%, #f5f0e8 100%); position: relative; }
+        .story::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, transparent, #8b6914, transparent); }
+        .story::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, transparent, #8b6914, transparent); }
+        .story-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; position: relative; z-index: 1; }
+        .story-text h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1.5rem; color: #6b4423; }
+        .story-text p { color: #666; margin-bottom: 1rem; line-height: 1.8; font-size: 1.05rem; }
+        .story-image { position: relative; }
+        .story-image img { width: 100%; height: 500px; object-fit: cover; border-radius: 20px; box-shadow: 0 30px 60px rgba(107,68,35,0.2); }
+        .story-decoration { position: absolute; top: -30px; right: -30px; width: 100px; height: 100px; border: 3px solid #d4a574; border-radius: 50%; opacity: 0.3; }
+
+        /* Sourcing section with coffee farm background */
+        .sourcing { padding: 8rem 3rem; position: relative; overflow: hidden; }
+        .sourcing-bg { position: absolute; inset: 0; object-fit: cover; width: 100%; height: 100%; }
+        .sourcing-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.7) 0%, rgba(107,68,35,0.6) 100%); }
+        .sourcing-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; text-align: center; color: #fff; }
+        .sourcing-content h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1.5rem; }
+        .sourcing-content p { color: #f5f0e8; margin-bottom: 1rem; line-height: 1.8; font-size: 1.05rem; }
+
+        /* Menu Section */
+        .menu { padding: 6rem 3rem; position: relative; background: #fff; }
+        .menu-header { text-align: center; margin-bottom: 4rem; }
+        .menu-header h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: #6b4423; margin-bottom: 0.5rem; }
+        .menu-header p { color: #a67c52; font-style: italic; }
+        .menu-tabs { display: flex; justify-content: center; gap: 1rem; margin-bottom: 4rem; flex-wrap: wrap; }
+        .menu-tab { padding: 1rem 2.5rem; border: 2px solid rgba(139,105,20,0.4); background: rgba(255,255,255,0.3); backdrop-filter: blur(5px); color: #6b4423; border-radius: 30px; cursor: pointer; transition: all 0.3s; font-weight: 500; font-size: 0.9rem; letter-spacing: 0.05em; }
+        .menu-tab.active { background: rgba(139,105,20,0.9); border-color: #8b6914; color: #fff; }
+        .menu-tab:hover:not(.active) { background: rgba(139,105,20,0.15); border-color: rgba(139,105,20,0.6); }
+
+        .menu-content { display: none; max-width: 800px; margin: 0 auto; background: rgba(255,255,255,0.7); backdrop-filter: blur(10px); padding: 3rem; border-radius: 20px; border: 1px solid rgba(139,105,20,0.2); }
+        .menu-content.active { display: block; }
+
+        .menu-list { display: grid; gap: 2rem; }
+        .menu-row { display: grid; grid-template-columns: 140px 1fr auto; gap: 2rem; align-items: center; padding: 1rem 0; border-bottom: 1px solid rgba(139,105,20,0.15); }
+        .menu-row:last-child { border-bottom: none; }
+        .menu-row-image { width: 130px; height: 130px; border-radius: 12px; overflow: hidden; background: #f5f0e8; display: flex; align-items: center; justify-content: center; }
+        .menu-row-image img { width: 100%; height: 100%; object-fit: cover; }
+        .menu-row-info h3 { font-size: 1.2rem; margin-bottom: 0.5rem; color: #2c2c2c; }
+        .menu-row-info p { color: #888; font-size: 0.9rem; line-height: 1.5; }
+        .menu-row-price { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #8b6914; font-weight: 600; }
+
+        /* Featured drink */
+        .featured-drink { padding: 6rem 3rem; background: #faf8f5; }
+        .featured-content { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; max-width: 1200px; margin: 0 auto; align-items: center; }
+        .featured-text h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; margin-bottom: 1rem; color: #6b4423; }
+        .featured-text p { color: #666; margin-bottom: 2rem; font-size: 1.1rem; line-height: 1.7; }
+        .featured-text .price { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: #8b6914; font-weight: 600; }
+        .featured-image { position: relative; }
+        .featured-image img { width: 100%; max-width: 350px; border-radius: 20px; box-shadow: 0 30px 60px rgba(139,105,20,0.2); }
+
+        /* Gallery Section */
+        .gallery { padding: 6rem 3rem; background: #fff; position: relative; }
+        .gallery h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; text-align: center; margin-bottom: 1rem; color: #6b4423; }
+        .gallery p { text-align: center; color: #888; margin-bottom: 4rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: 1400px; margin: 0 auto; }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 1; background: #f5f0e8; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.05); }
+        .gallery-item.large { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+
+        /* Locations - rainforest background */
+        .locations { padding: 6rem 3rem; position: relative; background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1920'); background-size: cover; background-position: center; }
+        .locations::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.5); }
+        .locations > * { position: relative; z-index: 1; }
+        .locations h2 { font-family: 'Playfair Display', serif; font-size: 2.5rem; text-align: center; margin-bottom: 1rem; color: #fff; }
+        .locations p { text-align: center; color: #ccc; margin-bottom: 4rem; }
+        .locations-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+        .location-card { background: rgba(255,255,255,0.95); padding: 2.5rem; border-radius: 20px; text-align: center; backdrop-filter: blur(10px); border: 2px solid rgba(139,105,20,0.2); transition: all 0.3s ease; box-shadow: 0 10px 40px rgba(0,0,0,0.1); }
+        .location-card:hover { transform: translateY(-5px); border-color: #8b6914; box-shadow: 0 20px 60px rgba(139,105,20,0.3); }
+        .location-icon { width: 60px; height: 60px; background: linear-gradient(135deg, #8b6914 0%, #a67c52 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; color: #fff; box-shadow: 0 8px 25px rgba(139,105,20,0.3); }
+        .location-card h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.5rem; color: #6b4423; }
+        .location-card p { color: #888; font-size: 0.9rem; margin-bottom: 0.3rem; }
+        .location-card .hours { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #e8e4dc; font-size: 0.85rem; }
+
+        /* Footer */
+        footer { background: #2c2c2c; color: #fff; padding: 4rem 3rem 3rem; }
+        .footer-content { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3rem; }
+        .footer-column h4 { font-size: 0.85rem; letter-spacing: 0.15em; margin-bottom: 1.5rem; color: #a67c52; }
+        .footer-column a { display: block; color: #999; text-decoration: none; margin-bottom: 0.8rem; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-column a:hover { color: #fff; }
+        .footer-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid #444; }
+        .footer-bottom p { color: #666; font-size: 0.85rem; }
+        .back-link { display: block; text-align: center; padding: 1rem; background: #2c2c2c; color: #fff; text-decoration: none; font-weight: 500; border: 1px solid #444; }
+
+        /* Page transition animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pageOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+
+        body.page-loading {
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        body.page-exit {
+            animation: pageOut 0.4s ease forwards;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .story-content { grid-template-columns: 1fr; }
+            .menu-row { grid-template-columns: 1fr; gap: 1rem; text-align: center; }
+            .menu-row-image { margin: 0 auto; }
+            .featured-content { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item.large { grid-column: span 1; grid-row: span 1; }
+            .locations-grid { grid-template-columns: 1fr; }
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Portfolio (Example Website)</a>
+
+    <header>
+        <div class="logo">Bean <span>&</span> Brew</div>
+        <nav>
+            <a href="#story">Our Story</a>
+            <a href="#menu">Menu</a>
+            <a href="#sourcing">Sourcing</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#locations">Locations</a>
+        </nav>
+        <a href="#locations" class="header-cta">Find a Cafe</a>
+    </header>
+
+    <div class="hero">
+        <img class="hero-bg" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1920" alt="Coffee shop">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-tag">Est. 2015 · Copenhagen</div>
+            <h1>Crafted with <em>passion</em><br>served with love</h1>
+            <p class="hero-text">From bean to cup, we obsess over every detail to bring you Copenhagen's finest coffee experience.</p>
+            <a href="#menu" class="hero-btn">Explore Menu</a>
+        </div>
+    </div>
+
+    <div class="story" id="story">
+        <div class="story-content">
+            <div class="story-text">
+                <h2>Our Story</h2>
+                <p>Bean & Brew began as a small coffee cart in the heart of Nørrebro in 2015. What started as a dream grew into Copenhagen's most beloved neighborhood coffee shop.</p>
+                <p>We source our beans directly from farmers in Ethiopia, Colombia, and Guatemala. Every bean is roasted with care right here in Copenhagen, ensuring that each cup tells a story of origin, craft, and dedication.</p>
+                <p>Our philosophy is simple: exceptional coffee, warm hospitality, and a space where you can slow down and savor the moment.</p>
+            </div>
+            <div class="story-image">
+                <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=800" alt="Coffee beans">
+                <div class="story-decoration"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="sourcing" id="sourcing">
+        <img class="sourcing-bg" src="https://images.unsplash.com/photo-1524350876685-274059332603?w=1920" alt="Coffee farm">
+        <div class="sourcing-overlay"></div>
+        <div class="sourcing-content">
+            <h2>Our Ugandan Partnership</h2>
+            <p>We're proud to source our specialty coffee directly from the Mount Elgon region in eastern Uganda. Through direct trade partnerships with local farmers, we ensure fair prices while bringing you exceptional coffee with unique flavor profiles.</p>
+            <p>Our Ugandan beans are known for their wine-like acidity, rich body, and notes of dark berries and chocolate. Each harvest is carefully selected, hand-picked at peak ripeness, and processed with meticulous attention to detail.</p>
+        </div>
+    </div>
+
+    <div class="menu" id="menu">
+        <div class="menu-header">
+            <h2>Our Menu</h2>
+            <p>Handcrafted beverages made with love</p>
+        </div>
+        <div class="menu-tabs">
+            <div class="menu-tab active" data-tab="espresso">Espresso Bar</div>
+            <div class="menu-tab" data-tab="filter">Filter Coffee</div>
+            <div class="menu-tab" data-tab="seasonal">Seasonal Specials</div>
+        </div>
+
+        <!-- Espresso Bar -->
+        <div class="menu-content active" id="espresso">
+            <div class="menu-list">
+                <div class="menu-row">
+                    <div class="menu-row-image">
+                        <img src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?w=400" alt="Espresso">
+                    </div>
+                    <div class="menu-row-info">
+                        <h3>House Espresso</h3>
+                        <p>Rich, bold, perfectly extracted double shot. Our signature blend featuring notes of dark chocolate and caramel.</p>
+                    </div>
+                    <div class="menu-row-price">35 DKK</div>
+                </div>
+                <div class="menu-row">
+                    <div class="menu-row-image">
+                        <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=400" alt="Cappuccino">
+                    </div>
+                    <div class="menu-row-info">
+                        <h3>Cappuccino</h3>
+                        <p>Equal parts espresso, steamed milk, and velvety milk foam. A classic Italian preparation.</p>
+                    </div>
+                    <div class="menu-row-price">45 DKK</div>
+                </div>
+                <div class="menu-row">
+                    <div class="menu-row-image">
+                        <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400" alt="Latte">
+                    </div>
+                    <div class="menu-row-info">
+                        <h3>Caffè Latte</h3>
+                        <p>Smooth espresso with steamed milk and a light layer of foam. Creamy and comforting.</p>
+                    </div>
+                    <div class="menu-row-price">42 DKK</div>
+                </div>
+                <div class="menu-row">
+                    <div class="menu-row-image">
+                        <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=400" alt="Macchiato">
+                    </div>
+                    <div class="menu-row-info">
+                        <h3>Macchiato</h3>
+                        <p>Espresso marked with a dollop of frothed milk. Bold and intense.</p>
+                    </div>
+                    <div class="menu-row-price">38 DKK</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Coffee -->
+        <div class="menu-content" id="filter">
+            <div class="menu-list">
+                <div class="menu-row">
+                    <div class="menu-row-image">
+                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400" alt="Pour Over">
+                    </div>
+                    <div class="menu-row-info">
+                        <h3>Pour Over</h3>
+                        <p>Single origin, hand-crafted using V60 method. Rotating selection of Ethiopian, Colombian, and Guatemalan beans.</p>
+                    </div>
+                    <div class="menu-row-price">55 DKK</div>
+                </div>
+                <div class="menu-row">
+                    <div class="menu-row-image">
+                        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=400" alt="Chemex">
+                    </div>
+                    <div class="menu-row-info">
+                        <h3>Chemex</h3>
+                        <p>Clean, bright, and complex. The perfect method for highlighting delicate floral and fruit notes.</p>
+                    </div>
+                    <div class="menu-row-price">60 DKK</div>
+                </div>
+                <div class="menu-row">
+                    <div class="menu-row-image">
+                        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=400" alt="Aeropress">
+                    </div>
+                    <div class="menu-row-info">
+                        <h3>Aeropress</h3>
+                        <p>Full-bodied with a rich crema. Our unique recipe brings out the best in each origin.</p>
+                    </div>
+                    <div class="menu-row-price">50 DKK</div>
+                </div>
+                <div class="menu-row">
+                    <div class="menu-row-image">
+                        <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?w=400" alt="Cold Brew">
+                    </div>
+                    <div class="menu-row-info">
+                        <h3>Cold Brew</h3>
+                        <p>Slow-steeped for 18 hours. Smooth, refreshing, with notes of chocolate and subtle fruit.</p>
+                    </div>
+                    <div class="menu-row-price">50 DKK</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seasonal Specials -->
+        <div class="menu-content" id="seasonal">
+            <div class="menu-list">
+                <div class="menu-row">
+                    <div class="menu-row-image">
+                        <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?w=400" alt="Matcha">
+                    </div>
+                    <div class="menu-row-info">
+                        <h3>Matcha Latte</h3>
+                        <p>Ceremonial grade Japanese matcha whisked with your choice of milk. Earthy, creamy, and vibrant.</p>
+                    </div>
+                    <div class="menu-row-price">55 DKK</div>
+                </div>
+                <div class="menu-row">
+                    <div class="menu-row-image">
+                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=400" alt="Chai Latte">
+                    </div>
+                    <div class="menu-row-info">
+                        <h3>House Chai Latte</h3>
+                        <p>Our signature spice blend with black tea, steamed milk, and a touch of honey.</p>
+                    </div>
+                    <div class="menu-row-price">50 DKK</div>
+                </div>
+                <div class="menu-row">
+                    <div class="menu-row-image">
+                        <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=400" alt="Mocha">
+                    </div>
+                    <div class="menu-row-info">
+                        <h3>Signature Mocha</h3>
+                        <p>House-made Belgian chocolate syrup with espresso and steamed milk. Rich, sweet, and incredibly satisfying.</p>
+                    </div>
+                    <div class="menu-row-price">52 DKK</div>
+                </div>
+                <div class="menu-row">
+                    <div class="menu-row-image">
+                        <img src="https://images.unsplash.com/photo-1592663527359-cf6642f54cff?w=400" alt="Affogato">
+                    </div>
+                    <div class="menu-row-info">
+                        <h3>Affogato</h3>
+                        <p>Double espresso poured over vanilla bean gelato. The perfect dessert coffee.</p>
+                    </div>
+                    <div class="menu-row-price">55 DKK</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured-drink">
+        <div class="featured-content">
+            <div class="featured-text">
+                <h2>Drink of the Month</h2>
+                <p>Our signature Caramel Latte combines house-made caramel syrup with our smooth espresso and perfectly steamed milk.</p>
+                <div class="price">45 DKK</div>
+            </div>
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?w=600" alt="Caramel Latte">
+            </div>
+        </div>
+    </div>
+
+    <div class="gallery" id="gallery">
+        <h2>Our Spaces</h2>
+        <p>Three unique locations, each with its own character</p>
+        <div class="gallery-grid">
+            <div class="gallery-item large">
+                <img src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?w=800" alt="Coffee shop interior">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=400" alt="Coffee brewing">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?w=400" alt="Latte art">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?w=400" alt="Pastries">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=400" alt="Coffee beans">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=400" alt="Working on laptop">
+            </div>
+            <div class="gallery-item large">
+                <img src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800" alt="Coffee shop atmosphere">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1461988625982-7e46a099bf4f?w=400" alt="To-go coffee">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400" alt="Morning coffee">
+            </div>
+        </div>
+    </div>
+
+    <div class="locations" id="locations">
+        <h2>Visit Our Cafes</h2>
+        <p>Three locations across Copenhagen, each with its own unique character</p>
+        <div class="locations-grid">
+            <div class="location-card">
+                <div class="location-icon">LOC 01</div>
+                <h3>Nørrebro</h3>
+                <p>Elmegade 12, 2200</p>
+                <p>Copenhagen</p>
+                <div class="hours">Mon-Fri: 7AM-7PM<br>Sat-Sun: 8AM-6PM</div>
+            </div>
+            <div class="location-card">
+                <div class="location-icon">LOC 02</div>
+                <h3>Vesterbro</h3>
+                <p>Istedgade 85, 1650</p>
+                <p>Copenhagen</p>
+                <div class="hours">Mon-Fri: 7AM-8PM<br>Sat-Sun: 8AM-7PM</div>
+            </div>
+            <div class="location-card">
+                <div class="location-icon">LOC 03</div>
+                <h3>Østerbro</h3>
+                <p>Nordre Frihavnsgade 23</p>
+                <p>2100 Copenhagen</p>
+                <div class="hours">Mon-Fri: 7AM-6PM<br>Sat-Sun: 8AM-5PM</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>ABOUT</h4>
+                <a href="#story">Our Story</a>
+                <a href="#sourcing">Our Coffee</a>
+                <a href="#">Sustainability</a>
+            </div>
+            <div class="footer-column">
+                <h4>LOCATIONS</h4>
+                <a href="#">Nørrebro</a>
+                <a href="#">Vesterbro</a>
+                <a href="#">Østerbro</a>
+            </div>
+            <div class="footer-column">
+                <h4>CONNECT</h4>
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">Newsletter</a>
+            </div>
+            <div class="footer-column">
+                <h4>CONTACT</h4>
+                <a href="mailto:hello@beanandbrew.dk">hello@beanandbrew.dk</a>
+                <a href="tel:+4533221144">+45 33 22 11 44</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Bean & Brew. Roasted in Copenhagen</p>
+            <p>Follow us @beanandbrew_cph</p>
+        </div>
+    </footer>
+
+    <script>
+        // Menu tabs functionality
+        const menuTabs = document.querySelectorAll('.menu-tab');
+        const menuContents = document.querySelectorAll('.menu-content');
+
+        menuTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const targetTab = tab.getAttribute('data-tab');
+
+                menuTabs.forEach(t => t.classList.remove('active'));
+                menuContents.forEach(c => c.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Handle pageshow event for back button support
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                console.log('Page restored from cache');
+            }
+        });
+
+        // Add page load animation
+        document.body.classList.add('page-loading');
+    </script>
+</body>
+</html>

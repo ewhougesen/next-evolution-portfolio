@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas — Sofie Andersen, Contemporary Artist</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Source+Sans+Pro:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+        body { font-family: 'Source Sans Pro', sans-serif; background: #fdfcf8; color: #2c2c2c; line-height: 1.6; }
+
+        /* Minimal header */
+        header { background: #fff; padding: 2rem 3rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e0d8; }
+        .logo { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 400; letter-spacing: 0.3em; color: #2c2c2c; }
+        .artist { font-size: 0.7rem; letter-spacing: 0.3em; color: #888; margin-top: 0.5rem; text-transform: uppercase; }
+
+        nav a { color: #2c2c2c; text-decoration: none; margin-left: 2.5rem; font-size: 0.8rem; letter-spacing: 0.1em; text-transform: uppercase; transition: opacity 0.3s; }
+        nav a:hover { opacity: 0.6; }
+
+        /* Full screen hero */
+        .hero { height: 100vh; background: url('https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=1920') center/cover; background-attachment: fixed; display: flex; align-items: center; justify-content: center; position: relative; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0.5); }
+        .hero-content { position: relative; z-index: 1; text-align: center; }
+        .hero-content h1 { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 300; color: #2c2c2c; margin-bottom: 1rem; letter-spacing: 0.05em; }
+        .hero-content p { font-size: 1rem; letter-spacing: 0.3em; text-transform: uppercase; color: #666; }
+
+        /* Statement */
+        .statement { padding: 6rem 3rem; background: #fff; }
+        .statement-content { max-width: 800px; margin: 0 auto; text-align: center; }
+        .statement blockquote { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-style: italic; line-height: 2; color: #4a4a4a; }
+        .statement cite { display: block; margin-top: 2rem; font-size: 0.9rem; letter-spacing: 0.2em; color: #888; }
+
+        /* Gallery */
+        .gallery { padding: 4rem 3rem; background: #fff; }
+        .gallery-header { text-align: center; margin-bottom: 3rem; }
+        .gallery-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; letter-spacing: 0.2em; margin-bottom: 0.5rem; }
+        .gallery-header p { color: #999; font-size: 0.85rem; letter-spacing: 0.15em; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1400px; margin: 0 auto; }
+        .artwork { background: #fff; }
+        .artwork-img { position: relative; aspect-ratio: 1; overflow: hidden; margin-bottom: 1rem; }
+        .artwork-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .artwork:hover .artwork-img img { transform: scale(1.05); }
+        .artwork-info { text-align: center; }
+        .artwork-title { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; margin-bottom: 0.3rem; color: #2c2c2c; }
+        .artwork-details { font-size: 0.8rem; color: #999; letter-spacing: 0.1em; }
+
+        .artwork.large { grid-column: span 2; grid-row: span 2; }
+
+        /* About */
+        .about { padding: 6rem 3rem; background: #2c2c2c; color: #fff; }
+        .about-content { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+        .about-text h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; margin-bottom: 2rem; letter-spacing: 0.1em; }
+        .about-text p { color: #aaa; margin-bottom: 1rem; line-height: 1.9; font-size: 0.95rem; }
+        .about-image img { width: 100%; height: 400px; object-fit: cover; filter: grayscale(100%); }
+
+        /* Exhibitions */
+        .exhibitions { padding: 5rem 3rem; max-width: 800px; margin: 0 auto; }
+        .exhibitions h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; text-align: center; letter-spacing: 0.2em; margin-bottom: 3rem; color: #2c2c2c; }
+        .exhibition-list { list-style: none; }
+        .exhibition { padding: 2rem 0; border-bottom: 1px solid #e5e0d8; display: flex; justify-content: space-between; align-items: baseline; }
+        .exhibition:last-child { border-bottom: none; }
+        .exhibition-year { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #888; }
+        .exhibition-info { text-align: right; }
+        .exhibition-info h3 { font-size: 1.1rem; margin-bottom: 0.3rem; color: #2c2c2c; }
+        .exhibition-info p { font-size: 0.85rem; color: #999; }
+
+        /* Contact */
+        .contact { padding: 5rem 3rem; text-align: center; background: #fdfcf8; }
+        .contact h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; letter-spacing: 0.15em; margin-bottom: 2rem; color: #2c2c2c; }
+        .contact-info { display: flex; justify-content: center; gap: 3rem; }
+        .contact-info a { color: #2c2c2c; text-decoration: none; border-bottom: 1px solid #2c2c2c; padding-bottom: 3px; font-size: 0.95rem; }
+        .contact-info a:hover { border-color: transparent; }
+
+        footer { background: #1a1a1a; color: #888; padding: 2rem; text-align: center; font-size: 0.8rem; }
+        .back-link { display: block; text-align: center; padding: 1rem; background: #2c2c2c; color: #fff; text-decoration: none; }
+
+        /* Page transition animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pageOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+
+        body.page-loading {
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        body.page-exit {
+            animation: pageOut 0.4s ease forwards;
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 3rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .artwork.large { grid-column: span 1; grid-row: span 1; }
+            .about-content { grid-template-columns: 1fr; }
+            .exhibition { flex-direction: column; gap: 0.5rem; }
+            .contact-info { flex-direction: column; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Portfolio (Example Website)</a>
+
+    <header>
+        <div>
+            <div class="logo">CANVAS</div>
+            <p class="artist">Sofie Andersen — Contemporary Painter</p>
+        </div>
+        <nav>
+            <a href="#works">Works</a>
+            <a href="#about">About</a>
+            <a href="#exhibitions">Exhibitions</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Visual Narratives</h1>
+            <p>Exploring Light · Space · Emotion</p>
+        </div>
+    </div>
+
+    <div class="statement">
+        <div class="statement-content">
+            <blockquote>"My work exists in the quiet space between representation and abstraction. I paint not what I see, but what I feel when I truly look."</blockquote>
+            <cite>— Sofie Andersen</cite>
+        </div>
+    </div>
+
+    <div class="gallery" id="works">
+        <div class="gallery-header">
+            <h2>Selected Works</h2>
+            <p>2020 — 2025</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="artwork large">
+                <div class="artwork-img">
+                    <img src="https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=800" alt="Morning Light">
+                </div>
+                <div class="artwork-info">
+                    <p class="artwork-title">Morning Light I</p>
+                    <p class="artwork-details">Oil on canvas, 2024</p>
+                </div>
+            </div>
+            <div class="artwork">
+                <div class="artwork-img">
+                    <img src="https://images.unsplash.com/photo-1549289524-06cf8837ace5?w=400" alt="Silent Spaces">
+                </div>
+                <div class="artwork-info">
+                    <p class="artwork-title">Silent Spaces III</p>
+                    <p class="artwork-details">Acrylic, 2024</p>
+                </div>
+            </div>
+            <div class="artwork">
+                <div class="artwork-img">
+                    <img src="https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=400" alt="Baltic">
+                </div>
+                <div class="artwork-info">
+                    <p class="artwork-title">Baltic VII</p>
+                    <p class="artwork-details">Mixed media, 2023</p>
+                </div>
+            </div>
+            <div class="artwork">
+                <div class="artwork-img">
+                    <img src="https://images.unsplash.com/photo-1547891654-e66ed7ebb968?w=400" alt="Untitled">
+                </div>
+                <div class="artwork-info">
+                    <p class="artwork-title">Untitled No. 12</p>
+                    <p class="artwork-details">Oil on linen, 2023</p>
+                </div>
+            </div>
+            <div class="artwork">
+                <div class="artwork-img">
+                    <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?w=400" alt="Reflections">
+                </div>
+                <div class="artwork-info">
+                    <p class="artwork-title">Reflections</p>
+                    <p class="artwork-details">Watercolor, 2023</p>
+                </div>
+            </div>
+            <div class="artwork large">
+                <div class="artwork-img">
+                    <img src="https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?w=800" alt="Horizon">
+                </div>
+                <div class="artwork-info">
+                    <p class="artwork-title">Horizon Line</p>
+                    <p class="artwork-details">Oil on canvas, 2022</p>
+                </div>
+            </div>
+            <div class="artwork">
+                <div class="artwork-img">
+                    <img src="https://images.unsplash.com/photo-1578321272176-b7bbc0679853?w=400" alt="Shadow">
+                </div>
+                <div class="artwork-info">
+                    <p class="artwork-title">Shadow Play</p>
+                    <p class="artwork-details">Mixed media, 2022</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="about" id="about">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>About</h2>
+                <p>Sofie Andersen is a Copenhagen-based contemporary painter whose work explores the relationship between light, space, and emotion. Her paintings are characterized by subtle color palettes and layered textures that invite quiet contemplation.</p>
+                <p>Graduating from the Royal Danish Academy of Fine Arts in 2015, Sofie has developed a practice that moves between representation and abstraction. Working primarily with oil and acrylic, she creates pieces that respond to natural light and changing environments.</p>
+                <p>Each painting is built up through multiple layers, creating depth and movement that reveals itself over time. Her work has been exhibited across Scandinavia and Europe.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1460661419201-fd4cecdf8a8b?w=600" alt="Artist in studio">
+            </div>
+        </div>
+    </div>
+
+    <div class="exhibitions" id="exhibitions">
+        <h2>Exhibitions</h2>
+        <ul class="exhibition-list">
+            <li class="exhibition">
+                <span class="exhibition-year">2024</span>
+                <div class="exhibition-info">
+                    <h3>Light & Space</h3>
+                    <p>Solo Exhibition, Gallery Nordisk, Copenhagen</p>
+                </div>
+            </li>
+            <li class="exhibition">
+                <span class="exhibition-year">2023</span>
+                <div class="exhibition-info">
+                    <h3>Baltic Voices</h3>
+                    <p>Group Exhibition, Kunsthallen, Stockholm</p>
+                </div>
+            </li>
+            <li class="exhibition">
+                <span class="exhibition-year">2022</span>
+                <div class="exhibition-info">
+                    <h3>New Nordic Painting</h3>
+                    <p>Group Exhibition, ARoS, Aarhus</p>
+                </div>
+            </li>
+            <li class="exhibition">
+                <span class="exhibition-year">2021</span>
+                <div class="exhibition-info">
+                    <h3>Solo Exhibition</h3>
+                    <p>Galleri Specta, Copenhagen</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="contact" id="contact">
+        <h2>Contact</h2>
+        <div class="contact-info">
+            <a href="mailto:sofie@canvas-art.dk">sofie@canvas-art.dk</a>
+            <a href="tel:+4522113355">+45 22 11 33 55</a>
+        </div>
+        <p style="margin-top: 2rem; color: #888; font-size: 0.85rem;">Studio visits by appointment · Studiestræde 45, 1455 Copenhagen</p>
+    </div>
+
+    <footer>
+        <p>© 2025 Sofie Andersen · All artworks protected by copyright</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Page transition animations for links
+        document.querySelectorAll('a[href="../index.html"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.body.classList.add('page-exit');
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 400);
+            });
+        });
+
+        // Add page load animation
+        document.body.classList.add('page-loading');
+    </script>
+</body>
+</html>

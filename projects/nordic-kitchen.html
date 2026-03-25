@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NORDIC KITCHEN — Modern Nordic Cuisine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fff;
+            color: #1a1a1a;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 0.2em;
+            color: #1a1a1a;
+        }
+
+        nav { display: flex; gap: 3rem; }
+        nav a { color: #1a1a1a; text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.3s; }
+        nav a:hover { color: #666; }
+
+        .reserve-btn {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .reserve-btn:hover { background: #333; transform: translateY(-2px); }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            background: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?w=1920') center/cover;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: #fff;
+            padding: 2rem;
+        }
+
+        .hero-tag {
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 7rem;
+            line-height: 1;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 300;
+            max-width: 500px;
+            margin: 0 auto 2.5rem;
+            opacity: 0.9;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: #fff;
+            color: #1a1a1a;
+            padding: 1rem 3rem;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .hero-cta:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+
+        /* About */
+        .about {
+            padding: 8rem 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 1rem;
+        }
+
+        .about h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            color: #666;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Menu */
+        .menu {
+            padding: 6rem 4rem;
+            background: #f8f8f8;
+        }
+
+        .menu-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .menu-header h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .menu-header p {
+            color: #666;
+            font-style: italic;
+        }
+
+        .menu-section {
+            margin-bottom: 5rem;
+        }
+
+        .menu-section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 0.15em;
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #1a1a1a;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .menu-item:last-child { border-bottom: none; }
+
+        .menu-item-name {
+            font-size: 1.1rem;
+            font-weight: 500;
+            flex: 1;
+            padding-right: 2rem;
+        }
+
+        .menu-item-desc {
+            display: block;
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+            margin-top: 0.3rem;
+        }
+
+        .menu-item-price {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 0.1em;
+        }
+
+        /* Featured */
+        .featured {
+            padding: 8rem 4rem;
+            background: #1a1a1a;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .featured-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200') center/cover;
+            opacity: 0.3;
+        }
+
+        .featured-content {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .featured h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 2rem;
+        }
+
+        .featured p {
+            font-size: 1.1rem;
+            color: #999;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .featured-stats {
+            display: flex;
+            gap: 4rem;
+        }
+
+        .stat h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: #d4a574;
+        }
+
+        .stat p {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: 6rem 4rem;
+        }
+
+        .gallery h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: 0.05em;
+        }
+
+        .gallery p {
+            text-align: center;
+            color: #888;
+            margin-bottom: 4rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+        }
+
+        .gallery-item.large {
+            grid-column: span 2;
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* Reservation */
+        .reservation {
+            padding: 8rem 4rem;
+            background: url('https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=1920') center/cover;
+            position: relative;
+            text-align: center;
+        }
+
+        .reservation::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+        }
+
+        .reservation-content {
+            position: relative;
+            z-index: 1;
+            color: #fff;
+        }
+
+        .reservation h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 3.5rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .reservation p {
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+
+        .reservation-info {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+        }
+
+        .reservation-item {
+            text-align: center;
+        }
+
+        .reservation-item h4 {
+            font-size: 0.75rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            opacity: 0.7;
+        }
+
+        .reservation-item p {
+            font-size: 1.1rem;
+            margin: 0;
+        }
+
+        .reservation-item a {
+            color: #fff;
+            text-decoration: none;
+            border-bottom: 1px solid #fff;
+            padding-bottom: 3px;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #fff;
+            padding: 4rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            padding: 1.2rem;
+            background: #1a1a1a;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            background: #333;
+            transform: translateY(-2px);
+        }
+
+        /* Page transitions */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pageOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+
+        body.page-loading { animation: slideUp 0.8s ease forwards; }
+        body.page-exit { animation: pageOut 0.4s ease forwards; }
+
+        @media (max-width: 768px) {
+            header { padding: 1rem 2rem; }
+            nav { display: none; }
+            .hero h1 { font-size: 4rem; }
+            .about, .menu, .gallery, .featured, .reservation { padding: 4rem 2rem; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item.large { grid-column: span 1; grid-row: span 1; }
+            .featured-bg { display: none; }
+            .reservation-info { flex-direction: column; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Portfolio (Example Website)</a>
+
+    <header>
+        <div class="logo">NORDIC KITCHEN</div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#menu">Menu</a>
+            <a href="#gallery">Gallery</a>
+        </nav>
+        <a href="#reservation" class="reserve-btn">Reserve</a>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <div class="hero-tag">Copenhagen, Denmark</div>
+            <h1>NORDIC<br>KITCHEN</h1>
+            <p>Modern Nordic cuisine rooted in tradition, crafted with passion</p>
+            <a href="#menu" class="hero-cta">View Menu</a>
+        </div>
+    </div>
+
+    <div class="about" id="about">
+        <div class="about-label">OUR STORY</div>
+        <h2>Where Tradition Meets Innovation</h2>
+        <p>Nordic Kitchen brings the essence of Scandinavian cuisine to the heart of Copenhagen. Our philosophy is simple: honor local ingredients, respect seasonal rhythms, and create dishes that tell a story of place and time.</p>
+    </div>
+
+    <div class="menu" id="menu">
+        <div class="menu-container">
+            <div class="menu-header">
+                <h2>THE MENU</h2>
+                <p>Seasonally inspired, locally sourced</p>
+            </div>
+
+            <div class="menu-section">
+                <h3 class="menu-section-title">STARTERS</h3>
+                <div class="menu-item">
+                    <div class="menu-item-name">
+                        Gravlax with Mustard Dill
+                        <span class="menu-item-desc">Cured salmon, traditional Danish recipe</span>
+                    </div>
+                    <span class="menu-item-price">185 DKK</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">
+                        Smoked Reindeer
+                        <span class="menu-item-desc">Arctic reindeer, lingonberry, pickled vegetables</span>
+                    </div>
+                    <span class="menu-item-price">165 DKK</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">
+                        Nordic Shrimp Salad
+                        <span class="menu-item-desc">Fresh shrimp, dill, lemon, rye bread crisp</span>
+                    </div>
+                    <span class="menu-item-price">145 DKK</span>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h3 class="menu-section-title">MAIN COURSES</h3>
+                <div class="menu-item">
+                    <div class="menu-item-name">
+                        Pan-Fried North Sea Cod
+                        <span class="menu-item-desc">Potato gratin, brown butter, parsley</span>
+                    </div>
+                    <span class="menu-item-price">285 DKK</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">
+                        Slow-Roasted Danish Pork
+                        <span class="menu-item-desc">Pork belly, red cabbage, roasted apples</span>
+                    </div>
+                    <span class="menu-item-price">265 DKK</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">
+                        Reindeer Steak
+                        <span class="menu-item-desc">Juniper sauce, root vegetables, wild berries</span>
+                    </div>
+                    <span class="menu-item-price">345 DKK</span>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h3 class="menu-section-title">DESSERTS</h3>
+                <div class="menu-item">
+                    <div class="menu-item-name">
+                        Traditional Risalamande
+                        <span class="menu-item-desc">Rice pudding, cherry sauce, almond flakes</span>
+                    </div>
+                    <span class="menu-item-price">95 DKK</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">
+                        Warm Cinnamon Bun
+                        <span class="menu-item-desc">Vanilla ice cream, salted caramel</span>
+                    </div>
+                    <span class="menu-item-price">85 DKK</span>
+                </div>
+                <div class="menu-item">
+                    <div class="menu-item-name">
+                        Nordic Cheese Selection
+                        <span class="menu-item-desc">Danish blue, herb crisp, honeycomb</span>
+                    </div>
+                    <span class="menu-item-price">115 DKK</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured">
+        <div class="featured-bg"></div>
+        <div class="featured-content">
+            <h2>THE EXPERIENCE</h2>
+            <p>Step into Nordic Kitchen and enter a world where every detail has been carefully considered. Our dining room reflects the simplicity and elegance of Scandinavian design, creating an atmosphere that is both refined and welcoming.</p>
+            <p>Our open kitchen allows you to witness the care and attention that goes into every dish. From the selection of ingredients from local farms to the final presentation, we believe in complete transparency and craftsmanship.</p>
+            <div class="featured-stats">
+                <div class="stat">
+                    <h3>15</h3>
+                    <p>Years of Excellence</p>
+                </div>
+                <div class="stat">
+                    <h3>1</h3>
+                    <p>Michelin Star</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="gallery" id="gallery">
+        <h2>GALLERY</h2>
+        <p>A glimpse into our world</p>
+        <div class="gallery-grid">
+            <div class="gallery-item large">
+                <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800" alt="Fine dining">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400" alt="Plated dish">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=400" alt="Fresh ingredients">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=400" alt="Restaurant interior">
+            </div>
+            <div class="gallery-item large">
+                <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?w=800" alt="Chef at work">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=400" alt="Wine pairing">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=400" alt="Table setting">
+            </div>
+        </div>
+    </div>
+
+    <div class="reservation" id="reservation">
+        <div class="reservation-content">
+            <h2>RESERVE YOUR TABLE</h2>
+            <p>Join us for an unforgettable dining experience</p>
+            <div class="reservation-info">
+                <div class="reservation-item">
+                    <h4>LOCATION</h4>
+                    <p>Strandvejen 123<br>2900 Hellerup, Copenhagen</p>
+                </div>
+                <div class="reservation-item">
+                    <h4>CONTACT</h4>
+                    <p><a href="tel:+4533123456">+45 33 12 34 56</a></p>
+                </div>
+                <div class="reservation-item">
+                    <h4>HOURS</h4>
+                    <p>Tue–Sun: 5PM–11PM</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Nordic Kitchen · Copenhagen, Denmark</p>
+    </footer>
+
+    <script>
+        // Handle pageshow event for back button support
+        window.addEventListener('pageshow', (event) => {
+            if (event.persisted) {
+                // Page was restored from back/forward cache
+                console.log('Page restored from cache');
+            }
+        });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        document.body.classList.add('page-loading');
+    </script>
+</body>
+</html>

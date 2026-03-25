@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form & Space Architecture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #ffffff;
+            color: #000;
+            line-height: 1.6;
+        }
+
+        /* Minimal header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 3rem;
+            border-bottom: 3px solid #000;
+        }
+
+        .logo {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.3em;
+        }
+
+        nav {
+            display: flex;
+            gap: 3rem;
+        }
+
+        nav a {
+            color: #000;
+            text-decoration: none;
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+        }
+
+        nav a:hover {
+            opacity: 0.5;
+        }
+
+        /* Hero - split screen */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: calc(100vh - 80px);
+        }
+
+        .hero-left {
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+        }
+
+        .hero-left h1 {
+            font-size: 4rem;
+            font-weight: 300;
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+
+        .hero-right {
+            background: #000;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem;
+        }
+
+        .hero-right p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 400px;
+        }
+
+        /* Projects list */
+        .projects-list {
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .project-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 3rem;
+            padding: 3rem;
+            border-bottom: 1px solid #e5e5e5;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .project-item:hover {
+            background: #f5f5f5;
+        }
+
+        .project-year {
+            font-size: 0.8rem;
+            color: #999;
+        }
+
+        .project-info h3 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-info p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .project-arrow {
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: #999;
+        }
+
+        .project-item:hover .project-arrow {
+            color: #000;
+        }
+
+        /* Featured project */
+        .featured {
+            padding: 6rem 3rem;
+            background: #000;
+            color: #fff;
+        }
+
+        .featured h2 {
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            margin-bottom: 3rem;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .featured-image {
+            height: 600px;
+            background: #1a1a1a;
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-info h3 {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .featured-info p {
+            color: #999;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .featured-meta {
+            display: flex;
+            gap: 3rem;
+        }
+
+        .featured-meta div {
+            font-size: 0.8rem;
+        }
+
+        .featured-meta span {
+            display: block;
+            color: #666;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Services */
+        .services {
+            padding: 6rem 3rem;
+        }
+
+        .services h2 {
+            font-size: 0.8rem;
+            letter-spacing: 0.3em;
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1px;
+            background: #e5e5e5;
+        }
+
+        .service {
+            background: #fff;
+            padding: 3rem;
+        }
+
+        .service h3 {
+            font-size: 0.8rem;
+            letter-spacing: 0.2em;
+            margin-bottom: 1rem;
+        }
+
+        .service p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* About */
+        .about {
+            padding: 6rem 3rem;
+            background: #f5f5f5;
+        }
+
+        .about-content {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+        }
+
+        .about p {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        /* Contact */
+        .contact {
+            padding: 4rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            border-top: 3px solid #000;
+        }
+
+        .contact-item {
+            font-size: 0.8rem;
+        }
+
+        .contact-item span {
+            display: block;
+            color: #999;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item a {
+            color: #000;
+            text-decoration: none;
+        }
+
+        footer {
+            padding: 2rem 3rem;
+            background: #000;
+            color: #fff;
+            font-size: 0.7rem;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            padding: 1rem;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.7rem;
+        }
+
+        /* Page transition animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pageOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+
+        body.page-loading {
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        body.page-exit {
+            animation: pageOut 0.4s ease forwards;
+        }
+
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; }
+            .hero-right { order: -1; }
+            .project-item { grid-template-columns: 1fr; gap: 1rem; }
+            .featured-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+            .contact { flex-direction: column; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Portfolio (Example Website)</a>
+
+    <header>
+        <div class="logo">FORM & SPACE ARCHITECTS</div>
+        <nav>
+            <a href="#work">Work</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <div class="hero-left">
+            <h1>DESIGNING FOR HOW WE LIVE NOW</h1>
+        </div>
+        <div class="hero-right">
+            <p>We create architecture that responds to human needs, environmental context, and the passage of time.</p>
+        </div>
+    </div>
+
+    <div class="projects-list" id="work">
+        <a href="#nordic-house" class="project-item" style="text-decoration: none; color: inherit;">
+            <span class="project-year">2024</span>
+            <div class="project-info">
+                <h3>Nordic House</h3>
+                <p>Private residence — Copenhagen</p>
+            </div>
+            <span class="project-arrow">VIEW</span>
+        </a>
+
+        <a href="#harbor-office" class="project-item" style="text-decoration: none; color: inherit;">
+            <span class="project-year">2023</span>
+            <div class="project-info">
+                <h3>Harbor Office</h3>
+                <p>Commercial — Aarhus</p>
+            </div>
+            <span class="project-arrow">VIEW</span>
+        </a>
+
+        <a href="#city-library" class="project-item" style="text-decoration: none; color: inherit;">
+            <span class="project-year">2022</span>
+            <div class="project-info">
+                <h3>City Library</h3>
+                <p>Public — Stockholm</p>
+            </div>
+            <span class="project-arrow">VIEW</span>
+        </a>
+
+        <a href="#waterfront-cafe" class="project-item" style="text-decoration: none; color: inherit;">
+            <span class="project-year">2021</span>
+            <div class="project-info">
+                <h3>Waterfront Cafe</h3>
+                <p>Restaurant — Oslo</p>
+            </div>
+            <span class="project-arrow">VIEW</span>
+        </a>
+
+        <a href="#urban-housing" class="project-item" style="text-decoration: none; color: inherit;">
+            <span class="project-year">2020</span>
+            <div class="project-info">
+                <h3>Urban Housing</h3>
+                <p>Residential — Helsinki</p>
+            </div>
+            <span class="project-arrow">VIEW</span>
+        </a>
+    </div>
+
+    <div class="featured">
+        <h2>FEATURED PROJECT</h2>
+        <div class="featured-grid">
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800" alt="Nordic House">
+            </div>
+            <div class="featured-info">
+                <h3>Nordic House</h3>
+                <p>A private residence that blurs the boundary between inside and outside. The design responds to the harsh Nordic climate while maximizing natural light and connection to landscape.</p>
+                <div class="featured-meta">
+                    <div><span>CLIENT</span>Private</div>
+                    <div><span>LOCATION</span>Copenhagen</div>
+                    <div><span>YEAR</span>2024</div>
+                    <div><span>AREA</span>320m²</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Individual Project Sections -->
+    <div class="featured" id="nordic-house">
+        <h2>2024 — NORDIC HOUSE</h2>
+        <div class="featured-grid">
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=800" alt="Nordic House">
+            </div>
+            <div class="featured-info">
+                <h3>Nordic House</h3>
+                <p>A private residence that blurs the boundary between inside and outside. The design responds to the harsh Nordic climate while maximizing natural light and connection to landscape.</p>
+                <div class="featured-meta">
+                    <div><span>CLIENT</span>Private</div>
+                    <div><span>LOCATION</span>Copenhagen</div>
+                    <div><span>YEAR</span>2024</div>
+                    <div><span>AREA</span>320m²</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured" id="harbor-office" style="background: #f5f5f5; color: #000;">
+        <h2>2023 — HARBOR OFFICE</h2>
+        <div class="featured-grid">
+            <div class="featured-info">
+                <h3>Harbor Office</h3>
+                <p>A modern office space overlooking Aarhus harbor. The design emphasizes transparency and collaboration while providing spaces for focused work.</p>
+                <div class="featured-meta">
+                    <div><span>CLIENT</span>Harbor Corp</div>
+                    <div><span>LOCATION</span>Aarhus</div>
+                    <div><span>YEAR</span>2023</div>
+                    <div><span>AREA</span>2,400m²</div>
+                </div>
+            </div>
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800" alt="Harbor Office">
+            </div>
+        </div>
+    </div>
+
+    <div class="featured" id="city-library">
+        <h2>2022 — CITY LIBRARY</h2>
+        <div class="featured-grid">
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=800" alt="City Library">
+            </div>
+            <div class="featured-info">
+                <h3>City Library</h3>
+                <p>A public library designed for the digital age while honoring the tradition of the written word. The building serves as a community hub for learning and gathering.</p>
+                <div class="featured-meta">
+                    <div><span>CLIENT</span>City of Stockholm</div>
+                    <div><span>LOCATION</span>Stockholm</div>
+                    <div><span>YEAR</span>2022</div>
+                    <div><span>AREA</span>4,500m²</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="featured" id="waterfront-cafe" style="background: #f5f5f5; color: #000;">
+        <h2>2021 — WATERFRONT CAFE</h2>
+        <div class="featured-grid">
+            <div class="featured-info">
+                <h3>Waterfront Cafe</h3>
+                <p>A cafe situated on Oslo's waterfront, designed to take advantage of views while creating a warm, inviting atmosphere year-round.</p>
+                <div class="featured-meta">
+                    <div><span>CLIENT</span>Brew & View</div>
+                    <div><span>LOCATION</span>Oslo</div>
+                    <div><span>YEAR</span>2021</div>
+                    <div><span>AREA</span>180m²</div>
+                </div>
+            </div>
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800" alt="Waterfront Cafe">
+            </div>
+        </div>
+    </div>
+
+    <div class="featured" id="urban-housing">
+        <h2>2020 — URBAN HOUSING</h2>
+        <div class="featured-grid">
+            <div class="featured-image">
+                <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800" alt="Urban Housing">
+            </div>
+            <div class="featured-info">
+                <h3>Urban Housing</h3>
+                <p>A multi-unit residential development in Helsinki that combines density with livability. Each unit has access to outdoor space and natural light.</p>
+                <div class="featured-meta">
+                    <div><span>CLIENT</span>Urban Living Ltd</div>
+                    <div><span>LOCATION</span>Helsinki</div>
+                    <div><span>YEAR</span>2020</div>
+                    <div><span>AREA</span>8,200m²</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="services" id="services">
+        <h2>SERVICES</h2>
+        <div class="services-grid">
+            <div class="service">
+                <h3>RESIDENTIAL</h3>
+                <p>Private homes and apartments designed for modern living. From new construction to sensitive renovations.</p>
+            </div>
+            <div class="service">
+                <h3>COMMERCIAL</h3>
+                <p>Office spaces, retail environments, and hospitality projects. Design that supports business success.</p>
+            </div>
+            <div class="service">
+                <h3>PUBLIC</h3>
+                <p>Libraries, cultural centers, and community spaces. Architecture that enriches civic life.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="about" id="about">
+        <div class="about-content">
+            <h2>ABOUT</h2>
+            <p>Form & Space is a Copenhagen-based architecture studio founded in 2015. Our work is characterized by simplicity, functionality, and a deep respect for material and context.</p>
+            <p>We believe that good architecture should respond to its environment, use resources responsibly, and enhance the quality of life for those who inhabit it.</p>
+        </div>
+    </div>
+
+    <div class="contact" id="contact">
+        <div class="contact-item">
+            <span>ADDRESS</span>
+            Vesterbrogade 45, 1620 Copenhagen
+        </div>
+        <div class="contact-item">
+            <span>EMAIL</span>
+            <a href="mailto:info@formspace.dk">info@formspace.dk</a>
+        </div>
+        <div class="contact-item">
+            <span>PHONE</span>
+            <a href="tel:+4522446688">+45 22 44 66 88</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Form & Space Architecture
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Page transition animations for links
+        document.querySelectorAll('a[href="../index.html"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.body.classList.add('page-exit');
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 400);
+            });
+        });
+
+        // Add page load animation
+        document.body.classList.add('page-loading');
+    </script>
+</body>
+</html>

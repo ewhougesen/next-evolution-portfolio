@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IRON FITNESS — Forge Your Best Self</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+        body { font-family: 'Roboto', sans-serif; background: #0a0a0a; color: #fff; line-height: 1.5; }
+
+        /* Animated header */
+        header { background: #000; padding: 1.5rem 3rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 4px solid #e63946; position: sticky; top: 0; z-index: 100; }
+        .logo { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; font-weight: 700; letter-spacing: 0.1em; }
+        .logo span { color: #e63946; }
+        nav a { color: #fff; text-decoration: none; margin-left: 2rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.15em; font-weight: 500; transition: color 0.3s; }
+        nav a:hover { color: #e63946; }
+        .header-cta { background: #e63946; color: #fff; padding: 0.8rem 2rem; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; margin-left: 2rem; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); transition: all 0.3s; }
+        .header-cta:hover { background: #c1121f; transform: translateY(-2px); }
+
+        /* Hero */
+        .hero { height: 100vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://cdn.pixabay.com/photo/2017/01/13/12/24/fitness-1977681_1280.jpg'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.3); }
+        @keyframes shimmer { 0% { left: -100%; } 100% { left: 100%; } }
+        .hero-content { position: relative; z-index: 1; text-align: center; max-width: 900px; }
+        .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: 6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; line-height: 1; margin-bottom: 1.5rem; }
+        .hero h1 span { color: #e63946; display: inline-block; }
+        .hero p { font-size: 1.3rem; color: #ccc; margin-bottom: 3rem; text-transform: uppercase; letter-spacing: 0.15em; }
+        .hero-btns { display: flex; gap: 1.5rem; justify-content: center; }
+        .btn-primary { background: #e63946; color: #fff; padding: 1.2rem 3rem; text-decoration: none; font-weight: 700; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.2em; clip-path: polygon(0 0, 100% 0, 100% 50%, 90% 100%, 0 100%); transition: all 0.3s; }
+        .btn-primary:hover { background: #c1121f; transform: translateY(-2px); box-shadow: 0 10px 30px rgba(230,57,70,0.3); }
+        .btn-secondary { background: transparent; color: #fff; padding: 1.2rem 3rem; text-decoration: none; font-weight: 700; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.2em; border: 2px solid #e63946; clip-path: polygon(15% 0, 100% 0, 85% 100%, 0 100%); }
+        .btn-secondary:hover { background: #e63946; border-color: #e63946; }
+
+        /* Stats counter */
+        .stats { padding: 4rem 3rem; background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%); }
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .stat-item { position: relative; }
+        .stat-item h3 { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; color: #e63946; margin-bottom: 0.5rem; }
+        .stat-item p { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.15em; color: #888; }
+        .stat-item::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); width: 50px; height: 2px; background: #e63946; }
+
+        /* Programs */
+        .programs { padding: 5rem 3rem; max-width: 1400px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 4rem; }
+        .section-header h2 { font-family: 'Bebas Neue', sans-serif; font-size: 3.5rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; color: #fff; }
+        .section-header p { color: #888; text-transform: uppercase; letter-spacing: 0.15em; font-size: 0.85rem; }
+        .programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+        .program-card { background: #111; padding: 3rem 2rem; text-align: center; border: 3px solid #222; position: relative; overflow: hidden; transition: all 0.4s; }
+        .program-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px; background: linear-gradient(90deg, #e63946, #ff6b6b); transform: scaleX(0); transition: transform 0.4s; }
+        .program-card:hover::before { transform: scaleX(1); }
+        .program-card:hover { border-color: #e63946; transform: translateY(-8px); }
+        .program-icon { width: 80px; height: 80px; background: linear-gradient(135deg, rgba(230,57,70,0.2) 0%, rgba(230,57,70,0.1) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #e63946; }
+        .program-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.8rem; letter-spacing: 0.05em; margin-bottom: 1rem; }
+        .program-card p { color: #888; margin-bottom: 2rem; }
+        .program-price { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; color: #e63946; font-weight: 700; }
+        .program-btn { background: #e63946; color: #fff; padding: 1rem 2rem; text-decoration: none; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.15em; display: inline-block; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); transition: all 0.3s; }
+        .program-btn:hover { background: #c1121f; transform: translateY(-2px); }
+
+        /* Why Us */
+        .why-us { padding: 5rem 3rem; background: linear-gradient(135deg, #111 0%, #1a1a1a 100%); }
+        .why-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .why-item { position: relative; padding: 2rem; }
+        .why-icon { width: 80px; height: 80px; background: linear-gradient(135deg, rgba(230,57,70,0.2) 0%, rgba(230,57,70,0.05) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #e63946; }
+        .why-item h3 { font-size: 1rem; margin-bottom: 0.5rem; text-transform: uppercase; letter-spacing: 0.1em; }
+        .why-item p { font-size: 0.85rem; color: #888; }
+
+        /* Schedule */
+        .schedule { padding: 5rem 3rem; }
+        .schedule h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; text-align: center; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3rem; color: #fff; }
+        .schedule-table { max-width: 1000px; margin: 0 auto; background: #111; border: 1px solid #222; }
+        .schedule-row { display: flex; justify-content: space-between; padding: 1.5rem 2rem; border-bottom: 1px solid #222; align-items: center; transition: background 0.3s; }
+        .schedule-row:hover { background: rgba(230,57,70,0.1); }
+        .schedule-day { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; color: #e63946; width: 130px; }
+        .schedule-classes { flex: 1; color: #ccc; font-size: 0.95rem; }
+        .schedule-classes strong { color: #fff; }
+
+        /* Gallery */
+        .gallery { padding: 5rem 3rem; background: #111; }
+        .gallery h2 { font-family: 'Bebas Neue', sans-serif; font-size: 2.5rem; text-align: center; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 3rem; color: #fff; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 1400px; margin: 0 auto; }
+        .gallery-item { height: 280px; overflow: hidden; position: relative; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item.large { grid-column: span 2; grid-row: span 2; height: 562px; }
+        .gallery-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.5); opacity: 0; transition: opacity 0.3s; display: flex; align-items: center; justify-content: center; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay span { font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+        /* CTA */
+        .cta { background: url('https://cdn.pixabay.com/photo/2015/11/12/03/46/sport-1039044_1280.jpg') center/cover; background-size: cover; background-position: center; padding: 7rem 3rem; text-align: center; position: relative; }
+        .cta::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 100%); }
+        .cta-content { position: relative; z-index: 1; }
+        .cta h2 { font-family: 'Bebas Neue', sans-serif; font-size: 4rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; color: #fff; }
+        .cta p { font-size: 1.1rem; margin-bottom: 1rem; color: #ccc; }
+        .cta-btn { background: #e63946; color: #fff; padding: 1.5rem 4rem; text-decoration: none; font-weight: 900; font-size: 1.2rem; text-transform: uppercase; letter-spacing: 0.2em; clip-path: polygon(0 0, 100% 0, 100% 50%, 90% 100%, 0 100%); transition: all 0.3s; }
+        .cta-btn:hover { background: #c1121f; transform: translateY(-5px); box-shadow: 0 20px 50px rgba(230,57,70,0.5); }
+
+        footer { background: #000; padding: 3rem 2rem; border-top: 4px solid #e63946; }
+        .footer-content { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; }
+        .footer-social a { color: #888; text-decoration: none; margin-left: 2rem; font-size: 0.9rem; transition: color 0.3s; }
+        .footer-social a:hover { color: #e63946; }
+        .footer-bottom { text-align: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid #222; }
+        .footer-bottom p { color: #666; font-size: 0.85rem; }
+        .back-link { display: block; text-align: center; padding: 1rem; background: #e63946; color: #fff; text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: 0.15em; }
+
+        /* Page transition animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pageOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+
+        body.page-loading {
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        body.page-exit {
+            animation: pageOut 0.4s ease forwards;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 4rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .programs-grid, .why-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-item.large { grid-column: span 1; grid-row: span 1; height: 280px; }
+            .footer-content { flex-direction: column; text-align: center; gap: 1rem; }
+            .schedule-row { flex-direction: column; text-align: center; gap: 1rem; padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Portfolio (Example Website)</a>
+
+    <header>
+        <div class="logo">IRON<span>FITNESS</span></div>
+        <nav>
+            <a href="#programs">Programs</a>
+            <a href="#why-us">Why Us</a>
+            <a href="#gallery">Gallery</a>
+        </nav>
+        <a href="#contact" class="header-cta">JOIN NOW</a>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Forge Your <span>BEST</span> Self</h1>
+            <p>No Excuses. No Limits. Just Results.</p>
+            <div class="hero-btns">
+                <a href="#contact" class="btn-primary">Start Free Trial</a>
+                <a href="#programs" class="btn-secondary">View Programs</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>2000+</h3>
+                <p>Members</p>
+            </div>
+            <div class="stat-item">
+                <h3>50+</h3>
+                <p>Trainers</p>
+            </div>
+            <div class="stat-item">
+                <h3>100+</h3>
+                <p>Classes</p>
+            </div>
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Access</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="programs" id="programs">
+        <div class="section-header">
+            <h2>Training Programs</h2>
+            <p>Choose your path to greatness</p>
+        </div>
+        <div class="programs-grid">
+            <div class="program-card">
+                <div class="program-icon">STR</div>
+                <h3>STRENGTH</h3>
+                <p>Build raw power with our comprehensive weight training program. All fitness levels welcome.</p>
+                <div class="program-price">499 DKK/mo</div>
+                <a href="#contact" class="program-btn">Choose Strength</a>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">HIIT</div>
+                <h3>HIIT CLASSES</h3>
+                <p>High-intensity interval training to burn fat and boost endurance. Maximum results in minimum time.</p>
+                <div class="program-price">399 DKK/mo</div>
+                <a href="#contact" class="program-btn">Choose HIIT</a>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">PT</div>
+                <h3>PERSONAL TRAINING</h3>
+                <p>One-on-one coaching with certified trainers. Customized workout plans for your goals.</p>
+                <div class="program-price">799 DKK/mo</div>
+                <a href="#contact" class="program-btn">Choose PT</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="why-us" id="why-us">
+        <div class="section-header">
+            <h2>Why Iron Fitness</h2>
+            <p>What sets us apart</p>
+        </div>
+        <div class="why-grid">
+            <div class="why-item">
+                <div class="why-icon">24/7</div>
+                <h3>24/7 Access</h3>
+                <p>Train anytime, day or night</p>
+            </div>
+            <div class="why-item">
+                <div class="why-icon">PRO</div>
+                <h3>Expert Trainers</h3>
+                <p>Certified professionals ready to help</p>
+            </div>
+            <div class="why-item">
+                <div class="why-icon">EQP</div>
+                <h3>Top Equipment</h3>
+                <p>Premium free weights & machines</p>
+            </div>
+            <div class="why-item">
+                <div class="why-icon">FREE</div>
+                <h3>No Contracts</h3>
+                <p>Cancel anytime, no commitment</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="schedule">
+        <h2>Weekly Schedule</h2>
+        <div class="schedule-table">
+            <div class="schedule-row">
+                <span class="schedule-day">MON</span>
+                <div class="schedule-classes"><strong>HIIT 6:00AM</strong> · <span style="color: #e63946;">Strength 5:00PM</span> · HIIT 7:00PM</div>
+            </div>
+            <div class="schedule-row">
+                <span class="schedule-day">TUE</span>
+                <div class="schedule-classes"><strong>Strength 6:00AM</strong> · HIIT 5:00PM · Strength 7:00PM</div>
+            </div>
+            <div class="schedule-row">
+                <span class="schedule-day">WED</span>
+                <div class="schedule-classes"><strong>HIIT 6:00AM</strong> · <span style="color: #e63946;">Strength 5:00PM</span> · HIIT 7:00PM</div>
+            </div>
+            <div class="schedule-row">
+                <span class="schedule-day">THU</span>
+                <div class="schedule-classes"><strong>Strength 6:00AM</strong> · HIIT 5:00PM · Strength 7:00PM</div>
+            </div>
+            <div class="schedule-row">
+                <span class="schedule-day">FRI</span>
+                <div class="schedule-classes"><strong>HIIT 6:00AM</strong> · <span style="color: #e63946;">Strength 5:00PM</span> · HIIT 7:00PM</div>
+            </div>
+            <div class="schedule-row">
+                <span class="schedule-day">SAT-SUN</span>
+                <div class="schedule-classes"><strong>Open Gym 8:00AM - 4:00PM</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="gallery" id="gallery">
+        <h2>Training Environment</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item large">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800" alt="Gym workout">
+                <div class="gallery-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600" alt="Weights">
+                <div class="gallery-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600" alt="Training">
+                <div class="gallery-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600" alt="Cardio">
+                <div class="gallery-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item large">
+                <img src="https://images.unsplash.com/photo-1517931524326-bdd55a541177?w=800" alt="Crossfit">
+                <div class="gallery-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=600" alt="Workout">
+                <div class="gallery-overlay"><span>View</span></div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1606889464198-fcb18894cf50?w=600" alt="Gym">
+                <div class="gallery-overlay"><span>View</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta" id="contact">
+        <div class="cta-content">
+            <h2>Ready to Transform?</h2>
+            <p>Visit us for a free trial session. No commitment required.</p>
+            <p style="font-size: 1rem; margin-top: 1.5rem; margin-bottom: 0.5rem; color: #ccc;">Nordre Fasanvej 157, 2200 Copenhagen</p>
+            <p style="font-size: 1rem; margin-bottom: 2rem; color: #ccc;">+45 33 44 55 66 · join@ironfitness.dk</p>
+            <a href="mailto:join@ironfitness.dk" class="cta-btn">GET FREE TRIAL</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">IRON FITNESS</div>
+            <div class="footer-social">
+                <a href="#">Instagram</a>
+                <a href="#">Facebook</a>
+                <a href="#">YouTube</a>
+                <a href="#">TikTok</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 Iron Fitness · Copenhagen, Denmark</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Page transition animations for links
+        document.querySelectorAll('a[href="../index.html"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.body.classList.add('page-exit');
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 400);
+            });
+        });
+
+        // Add page load animation
+        document.body.classList.add('page-loading');
+    </script>
+</body>
+</html>

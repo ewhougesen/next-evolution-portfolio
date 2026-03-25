@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevStack — Developer Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0d1117;
+            color: #c9d1d9;
+            line-height: 1.6;
+        }
+
+        /* Terminal-style header */
+        header {
+            background: #161b22;
+            border-bottom: 1px solid #30363d;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            color: #58a6ff;
+        }
+
+        .logo span { color: #c9d1d9; }
+
+        nav { display: flex; gap: 2rem; }
+        nav a { color: #8b949e; text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        nav a:hover { color: #c9d1d9; }
+
+        .cta-btn {
+            background: #238636;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Hero with code window */
+        .hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #8b949e;
+            margin-bottom: 2rem;
+        }
+
+        .hero-btns { display: flex; gap: 1rem; }
+
+        .btn-primary {
+            background: #58a6ff;
+            color: #fff;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #58a6ff;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border: 1px solid #30363d;
+            border-radius: 6px;
+        }
+
+        .code-window {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: #161b22;
+            padding: 0.8rem 1rem;
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .code-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .code-dot.red { background: #ff5f56; }
+        .code-dot.yellow { background: #ffbd2e; }
+        .code-dot.green { background: #27ca40; }
+
+        .code-content {
+            padding: 1.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            line-height: 1.8;
+        }
+
+        .keyword { color: #ff7b72; }
+        .string { color: #a5d6ff; }
+        .function { color: #d2a8ff; }
+        .comment { color: #8b949e; }
+        .variable { color: #79c0ff; }
+
+        /* Stats */
+        .stats {
+            background: #161b22;
+            padding: 3rem 2rem;
+            border-top: 1px solid #30363d;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .stats-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #58a6ff;
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            color: #8b949e;
+        }
+
+        /* Features */
+        .features {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #fff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(88,166,255,0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            color: #58a6ff;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: #8b949e;
+        }
+
+        /* Pricing */
+        .pricing {
+            background: #161b22;
+            padding: 5rem 2rem;
+        }
+
+        .pricing h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .pricing-subtitle {
+            text-align: center;
+            color: #8b949e;
+            margin-bottom: 3rem;
+        }
+
+        .pricing-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .pricing-card {
+            background: #0d1117;
+            border: 1px solid #30363d;
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .pricing-card.featured {
+            border-color: #58a6ff;
+        }
+
+        .pricing-card h3 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #58a6ff;
+            margin-bottom: 1rem;
+        }
+
+        .pricing-price span {
+            font-size: 1rem;
+            color: #8b949e;
+        }
+
+        .pricing-features {
+            list-style: none;
+            text-align: left;
+            margin: 1.5rem 0;
+        }
+
+        .pricing-features li {
+            padding: 0.5rem 0;
+            font-size: 0.85rem;
+            color: #8b949e;
+        }
+
+        .pricing-features li::before {
+            content: '✓ ';
+            color: #3fb950;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #fff;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .testimonial-card {
+            background: #161b22;
+            border: 1px solid #30363d;
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .testimonial-quote {
+            font-size: 1rem;
+            color: #c9d1d9;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-size: 0.9rem;
+            color: #8b949e;
+        }
+
+        /* Footer */
+        footer {
+            background: #0d1117;
+            padding: 2rem;
+            border-top: 1px solid #30363d;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            color: #8b949e;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            padding: 1rem;
+            background: #161b22;
+            color: #c9d1d9;
+            text-decoration: none;
+            font-size: 0.85rem;
+            border: 1px solid #30363d;
+        }
+
+        /* Page transition animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pageOut {
+            from { opacity: 1; transform: scale(1); }
+            to { opacity: 0; transform: scale(0.95); }
+        }
+
+        body.page-loading {
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        body.page-exit {
+            animation: pageOut 0.4s ease forwards;
+        }
+
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .features-grid { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <a href="../index.html" class="back-link">← Back to Portfolio (Example Website)</a>
+
+    <header>
+        <div class="logo">&lt;Dev<span>Stack</span>/&gt;</div>
+        <nav>
+            <a href="#features">Features</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#docs">Docs</a>
+        </nav>
+        <a href="#" class="cta-btn">Get Started</a>
+    </header>
+
+    <div class="hero">
+        <div class="hero-content">
+            <h1>Ship code faster</h1>
+            <p>The complete developer platform for building, deploying, and scaling applications.</p>
+            <div class="hero-btns">
+                <a href="#" class="btn-primary">Start Free</a>
+                <a href="#docs" class="btn-secondary">Documentation</a>
+            </div>
+        </div>
+        <div class="code-window">
+            <div class="code-header">
+                <div class="code-dot red"></div>
+                <div class="code-dot yellow"></div>
+                <div class="code-dot green"></div>
+            </div>
+            <div class="code-content">
+                <code><span class="comment"># Install DevStack CLI</span><br>
+<span class="keyword">npm</span> install <span class="string">-g</span> devstack<br><br>
+<span class="comment"># Initialize project</span><br>
+<span class="keyword">devstack</span> init my-app<br><br>
+<span class="comment"># Deploy to production</span><br>
+<span class="keyword">devstack</span> deploy<br><br>
+<span class="function">[SUCCESS]</span> Deployed in <span class="variable">2.3s</span><br>
+<span class="function">[URL]</span> https://my-app.devstack.io</code>
+            </div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3>500K+</h3>
+                <p>Developers</p>
+            </div>
+            <div class="stat-item">
+                <h3>10M+</h3>
+                <p>Deployments</p>
+            </div>
+            <div class="stat-item">
+                <h3>99.99%</h3>
+                <p>Uptime</p>
+            </div>
+            <div class="stat-item">
+                <h3>200+</h3>
+                <p>Integrations</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="features" id="features">
+        <h2>Everything you need to ship</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">DEPLOY</div>
+                <h3>Instant Deploy</h3>
+                <p>Push to Git and your site is live in seconds</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">DATA</div>
+                <h3>Analytics</h3>
+                <p>Real-time insights into performance</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">SECURE</div>
+                <h3>Security</h3>
+                <p>Built-in DDoS protection and SSL</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">CDN</div>
+                <h3>Global CDN</h3>
+                <p>Deliver content fast worldwide</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">CI/CD</div>
+                <h3>CI/CD</h3>
+                <p>Automated testing and deployment</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">SCALE</div>
+                <h3>Auto Scaling</h3>
+                <p>Scale from zero to millions</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="pricing" id="pricing">
+        <h2>Simple pricing</h2>
+        <p class="pricing-subtitle">Start free, scale as you grow</p>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Free</h3>
+                <div class="pricing-price">$0<span>/mo</span></div>
+                <ul class="pricing-features">
+                    <li>3 projects</li>
+                    <li>100GB bandwidth</li>
+                    <li>SSL certificates</li>
+                    <li>Community support</li>
+                </ul>
+                <a href="#" class="btn-secondary" style="display: inline-block;">Get Started</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Pro</h3>
+                <div class="pricing-price">$20<span>/mo</span></div>
+                <ul class="pricing-features">
+                    <li>Unlimited projects</li>
+                    <li>1TB bandwidth</li>
+                    <li>Advanced analytics</li>
+                    <li>Priority support</li>
+                </ul>
+                <a href="#" class="btn-primary" style="display: inline-block;">Get Started</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Enterprise</h3>
+                <div class="pricing-price">Custom</div>
+                <ul class="pricing-features">
+                    <li>Everything in Pro</li>
+                    <li>Unlimited bandwidth</li>
+                    <li>Dedicated support</li>
+                    <li>Custom SLA</li>
+                </ul>
+                <a href="#" class="btn-secondary" style="display: inline-block;">Contact Sales</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="testimonials">
+        <h2>Loved by developers</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p class="testimonial-quote">"DevStack cut our deployment time from hours to seconds. Our team can finally focus on building features."</p>
+                <p class="testimonial-author">— Marcus Chen, CTO at TechFlow</p>
+            </div>
+            <div class="testimonial-card">
+                <p class="testimonial-quote">"The developer experience is unmatched. From local development to production, everything just works."</p>
+                <p class="testimonial-author">— Sarah Lindberg, Lead Developer</p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 DevStack. Built for developers, by developers.</p>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Page transition animations for links
+        document.querySelectorAll('a[href="../index.html"]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.body.classList.add('page-exit');
+                setTimeout(() => {
+                    window.location.href = this.href;
+                }, 400);
+            });
+        });
+
+        // Add page load animation
+        document.body.classList.add('page-loading');
+    </script>
+</body>
+</html>
